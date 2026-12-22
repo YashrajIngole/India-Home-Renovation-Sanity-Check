@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Home Renovation Estimate Determiner and Quote Sanity Checker</title>
+  <title>B.E.S.T. — Home &amp; Shop Renovation Estimate Determiner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -92,10 +92,7 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .mode-btn.active { background: var(--accent); color: #fff; }
     h1 {
       margin: 0 0 8px;
       font-family: "Fraunces", Georgia, serif;
@@ -103,13 +100,7 @@
       line-height: 1.14;
       letter-spacing: -0.02em;
     }
-    .hero-copy {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-      max-width: 820px;
-    }
+    .hero-copy { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 820px; }
 
     .card {
       background: var(--surface);
@@ -130,8 +121,8 @@
     .card h2 { margin: 0; font-size: 18px; font-weight: 800; }
     .card-sub { font-size: 13px; color: var(--muted); }
 
-    .tier-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tier-btn {
+    .tier-tabs, .qmode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tier-btn, .qmode-btn {
       border: 1px solid var(--line);
       background: var(--surface-warm);
       color: var(--ink);
@@ -141,11 +132,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tier-btn.active {
-      background: var(--plum);
-      border-color: var(--plum);
-      color: #fff;
-    }
+    .tier-btn.active, .qmode-btn.active { background: var(--plum); border-color: var(--plum); color: #fff; }
 
     .grid-4 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); }
     .grid-2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -153,7 +140,7 @@
     .lbl-row { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
     label { font-size: 13px; font-weight: 700; color: var(--ink); }
 
-    input[type="number"], input[type="text"], select {
+    input[type="number"], input[type="text"], input[type="file"], select {
       width: 100%;
       padding: 11px 13px;
       border-radius: 11px;
@@ -199,10 +186,7 @@
       pointer-events: none;
     }
     .q-wrap:hover .q-tip, .q-wrap:focus-within .q-tip { display: block; }
-    .card.top-card .q-tip {
-      bottom: auto;
-      top: calc(100% + 10px);
-    }
+    .card.top-card .q-tip { bottom: auto; top: calc(100% + 10px); }
 
     .svc-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .svc-pill {
@@ -255,6 +239,20 @@
       border: 1px solid var(--line); background: #fff; color: var(--ink);
       border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+    .flags-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+    .flag-chk { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .flag-chk input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+
+    .preview-box {
+      margin-top: 12px;
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      display: none;
+    }
+    .preview-box img { max-width: 100%; max-height: 360px; border-radius: 8px; display: block; }
+    .preview-box embed { width: 100%; height: 340px; border-radius: 8px; border: 1px solid var(--line); }
 
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 16px; }
     .kpi {
@@ -296,6 +294,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
     }
     .maker-credit {
       display: inline-flex; align-items: center; gap: 10px;
@@ -311,13 +311,13 @@
 <div class="wrap">
   <header class="hero">
     <div class="hero-bar">
-      <span class="kicker">India Cost &amp; Scope Advisory</span>
+      <span class="kicker">B.E.S.T. · Budget &amp; Estimate Sanity Tool</span>
       <div class="mode-toggle" role="group" aria-label="Property type">
         <button type="button" class="mode-btn active" data-mode="residential">Home / Residential</button>
         <button type="button" class="mode-btn" data-mode="shop">Shop / Commercial</button>
       </div>
     </div>
-    <h1>Home Renovation Estimate Determiner and Quote Sanity Checker</h1>
+    <h1>Home &amp; Shop Renovation Estimate Determiner</h1>
     <p class="hero-copy">
       A calm, practical budget check before you hand over an advance—built to help homeowners and shop owners see what a fair scope costs, which materials actually drive the bill, and whether a contractor’s quote holds up.
     </p>
@@ -326,7 +326,7 @@
   <section class="card top-card">
     <div class="card-head">
       <h2>1. City Tier, Space &amp; Schedule</h2>
-      <span class="card-sub" id="modeTag">Residential planning</span>
+      <span class="card-sub" id="modeTag">Residential mode</span>
     </div>
     <div class="tier-tabs" id="tierTabs">
       <button type="button" class="tier-btn active" data-tier="tier1">Tier 1 Cities</button>
@@ -422,10 +422,11 @@
 
   <section class="card">
     <div class="card-head">
-      <h2>5. Surprise Buffer &amp; Contractor Quote Check</h2>
-      <span class="card-sub">Compare your contractor’s figure against a buffered estimate</span>
+      <h2>5. Surprise Buffer, Tax &amp; Contractor Quote Check</h2>
+      <span class="card-sub">Choose how you want to compare your contractor’s quote</span>
     </div>
-    <div class="grid-2">
+
+    <div class="grid-2" style="margin-bottom:16px">
       <div class="field">
         <div class="lbl-row">
           <label for="bufRange">Surprise Buffer: <span id="bufTxt">15%</span></label>
@@ -433,18 +434,57 @@
         </div>
         <input id="bufRange" type="range" min="5" max="35" step="1" value="15" />
       </div>
-      <div class="quote-box">
-        <div class="lbl-row">
-          <label for="quoteInp">Contractor Quote</label>
-          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Type the lump-sum or total figure quoted by your contractor to see how it compares.</span></span>
-        </div>
-        <input id="quoteInp" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter quote, e.g. 1250000" />
-        <div class="quick-row">
-          <button type="button" class="q-btn" onclick="setQuote(0.85)">-15%</button>
-          <button type="button" class="q-btn" onclick="setQuote(1.0)">Match</button>
-          <button type="button" class="q-btn" onclick="setQuote(1.25)">+25%</button>
-          <button type="button" class="q-btn" onclick="clearQuote()">Clear</button>
-        </div>
+      <div class="flags-row" style="align-items:flex-end;margin-top:0">
+        <label class="flag-chk">
+          <input type="checkbox" id="gstChk" />
+          <span>Add 18% GST reference</span>
+          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Indicative works-contract/renovation GST reference in India. Verify SAC codes, dealer slabs, and ITC eligibility with a CA.</span></span>
+        </label>
+        <label class="flag-chk">
+          <input type="checkbox" id="extrasChk" />
+          <span>Include ~4% freight, RWA &amp; PMC allowance</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="qmode-tabs" id="qmodeTabs">
+      <button type="button" class="qmode-btn active" data-qmode="summary">Complete Summary Quote</button>
+      <button type="button" class="qmode-btn" data-qmode="itemwise">Item-Wise Breakup</button>
+      <button type="button" class="qmode-btn" data-qmode="upload">Upload Quote (Image / PDF)</button>
+    </div>
+
+    <div id="qSummaryPane" class="quote-box">
+      <div class="lbl-row">
+        <label for="quoteInp">Contractor Total Quote</label>
+        <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Type the lump-sum or total figure quoted by your contractor to compare against the indicative total.</span></span>
+      </div>
+      <input id="quoteInp" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter total quote, e.g. 1250000" />
+      <div class="quick-row">
+        <button type="button" class="q-btn" onclick="setQuote(0.85)">-15%</button>
+        <button type="button" class="q-btn" onclick="setQuote(1.0)">Match</button>
+        <button type="button" class="q-btn" onclick="setQuote(1.25)">+25%</button>
+        <button type="button" class="q-btn" onclick="clearQuote()">Clear</button>
+      </div>
+    </div>
+
+    <div id="qUploadPane" class="quote-box" style="display:none;margin-bottom:14px">
+      <div class="lbl-row">
+        <label for="quoteFile">Upload Contractor Quote (Image or PDF)</label>
+        <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">File stays inside your browser (no server upload). Once attached, preview it right below and enter any quoted line amounts to compare side-by-side.</span></span>
+      </div>
+      <input id="quoteFile" type="file" accept="image/*,.pdf" />
+      <div id="filePreview" class="preview-box"></div>
+    </div>
+
+    <div id="qItemPane" class="quote-box" style="display:none">
+      <div class="card-sub" style="margin-bottom:10px">Enter contractor’s quoted amount per selected activity for a line-item comparison:</div>
+      <div class="t-wrap">
+        <table>
+          <thead>
+            <tr><th>Activity</th><th>Indicative Estimate</th><th>Contractor Quote</th><th>Variance</th></tr>
+          </thead>
+          <tbody id="itemCompareBody"></tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -457,8 +497,8 @@
     </div>
     <div class="kpi">
       <div class="k-lbl">
-        <span>With Surprise Buffer</span>
-        <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Base estimate plus your chosen contingency percentage.</span></span>
+        <span>Total Comparison Benchmark</span>
+        <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Base estimate plus your chosen surprise buffer and any toggled GST / freight allowances.</span></span>
       </div>
       <div class="k-val" id="kpiTotal">—</div>
       <div class="k-sub" id="kpiBuf">—</div>
@@ -466,14 +506,14 @@
     <div class="kpi">
       <div class="k-lbl">Quote Sanity Verdict</div>
       <div class="k-val" id="kpiVerdict">Awaiting quote</div>
-      <div class="k-sub" id="kpiDetail">Type a contractor quote above</div>
+      <div class="k-sub" id="kpiDetail">Enter a quote above to compare</div>
     </div>
   </div>
 
   <section class="card">
     <div class="card-head">
       <h2>Itemized Breakdown</h2>
-      <span class="card-sub">Indicative Indian planning bands</span>
+      <span class="card-sub">Indicative Indian comparison bands</span>
     </div>
     <div class="t-wrap">
       <table>
@@ -498,7 +538,9 @@
   </section>
 
   <footer class="maker-footer">
-    <div>Indicative planning guidance only. Confirm GST, local approvals, and dealer quotes before signing.</div>
+    <div>
+      <strong>Disclaimer:</strong> This output is just indicative, not planning. All figures are indicative costs just for comparison measures. Do verify other aspects including GST, municipal/RWA approvals, freight, and actual dealer quotes before signing.
+    </div>
     <div class="maker-credit">Developed by Yashraj Ingole</div>
   </footer>
 </div>
@@ -533,62 +575,25 @@ const CITIES = {
 };
 
 const SVC_META = {
-  painting: {
-    name: "Painting & Putty",
-    materials: "Wall putty, primer, interior/exterior emulsion, sandpaper & masking tape.",
-    check: "Check moisture before putty, confirm coats on the work order, and verify ceiling deductions."
-  },
-  waterproofing: {
-    name: "Waterproofing",
-    materials: "Polymer-modified cementitious coat, crack sealant, fiber mesh & bonding slurry.",
-    check: "Seal pipe collars first and run a 24–48 hr pond test before laying tiles."
-  },
-  electrical: {
-    name: "Electrical & Wiring",
-    materials: "FRLS copper wires, concealed conduits, MCB/RCCB DB box & modular switches.",
-    check: "Record wire gauge specs, confirm earthing/RCCB protection, and photo conduits before plaster."
-  },
-  lighting: {
-    name: "Decorative / Display Lights",
-    materials: "LED drivers, aluminum profile channels, track lights & warm/neutral fixtures.",
-    check: "Keep LED drivers reachable for servicing and confirm fixture mounting heights."
-  },
-  ceiling: {
-    name: "False Ceiling",
-    materials: "Gypsum boards or POP, GI/metal framing channels, joint tape & fasteners.",
-    check: "Verify frame spacing, expansion joints, and cutout charges before board fixing."
-  },
-  tiling: {
-    name: "Tiling & Flooring",
-    materials: "Vitrified/ceramic tiles, tile adhesive or mortar, spacers & epoxy/cement grout.",
-    check: "Match lot/shade codes across boxes and tap finished tiles to catch hollow spots."
-  },
-  plumbing: {
-    name: "Plumbing & Sanitary",
-    materials: "CPVC/UPVC pipes, brass fittings, angle valves, traps, WC & basinware.",
-    check: "Pressure-test concealed lines and keep warranty cards for valves and mixers."
-  },
-  doors: {
-    name: "Doors & Hardware",
-    materials: "Flush/ply/teak shutters, door frames, SS hinges, mortise locks & stoppers.",
-    check: "Verify core ply/seasoning, SS hardware grade, and floor-clearance allowance."
-  },
-  furniture: {
-    name: "Wood / Modular Units",
-    materials: "MR/BWP ply or HDHMR boards, laminates/veneers, edge banding & soft-close channels.",
-    check: "Approve drawings, edge-tape thickness, and channel brand before cutting."
-  },
-  grills: {
-    name: "MS Grills & Railings",
-    materials: "Mild steel sections/bars, welding rods, anti-rust red-oxide primer & enamel.",
-    check: "Confirm steel gauge/weight and inspect weld grinding + primer coat."
-  }
+  painting: { name: "Painting & Putty", materials: "Wall putty, primer, interior/exterior emulsion, sandpaper & masking tape.", check: "Check moisture before putty, confirm coats on the work order, and verify ceiling deductions." },
+  waterproofing: { name: "Waterproofing", materials: "Polymer-modified cementitious coat, crack sealant, fiber mesh & bonding slurry.", check: "Seal pipe collars first and run a 24–48 hr pond test before laying tiles." },
+  electrical: { name: "Electrical & Wiring", materials: "FRLS copper wires, concealed conduits, MCB/RCCB DB box & modular switches.", check: "Record wire gauge specs, confirm earthing/RCCB protection, and photo conduits before plaster." },
+  lighting: { name: "Decorative / Display Lights", materials: "LED drivers, aluminum profile channels, track lights & warm/neutral fixtures.", check: "Keep LED drivers reachable for servicing and confirm fixture mounting heights." },
+  ceiling: { name: "False Ceiling", materials: "Gypsum boards or POP, GI/metal framing channels, joint tape & fasteners.", check: "Verify frame spacing, expansion joints, and cutout charges before board fixing." },
+  tiling: { name: "Tiling & Flooring", materials: "Vitrified/ceramic tiles, tile adhesive or mortar, spacers & epoxy/cement grout.", check: "Match lot/shade codes across boxes and tap finished tiles to catch hollow spots." },
+  plumbing: { name: "Plumbing & Sanitary", materials: "CPVC/UPVC pipes, brass fittings, angle valves, traps, WC & basinware.", check: "Pressure-test concealed lines and keep warranty cards for valves and mixers." },
+  doors: { name: "Doors & Hardware", materials: "Flush/ply/teak shutters, door frames, SS hinges, mortise locks & stoppers.", check: "Verify core ply/seasoning, SS hardware grade, and floor-clearance allowance." },
+  furniture: { name: "Wood / Modular Units", materials: "MR/BWP ply or HDHMR boards, laminates/veneers, edge banding & soft-close channels.", check: "Approve drawings, edge-tape thickness, and channel brand before cutting." },
+  grills: { name: "MS Grills & Railings", materials: "Mild steel sections/bars, welding rods, anti-rust red-oxide primer & enamel.", check: "Confirm steel gauge/weight and inspect weld grinding + primer coat." }
 };
 
 const APP = {
   mode: "residential",
   tier: "tier1",
+  qmode: "summary",
+  hasUpload: false,
   lastTotal: 0,
+  itemQuotes: {},
   params: {
     painting: { brand: "asian_std", mode: "vendor", mult: 2.4 },
     waterproofing: { cond: "cracks", baths: 2, mode: "vendor" },
@@ -609,9 +614,7 @@ const FX_NODES = {
   items: [],
   mouse: { x: -9999, y: -9999 },
   sync(selectedKeys) {
-    const labels = selectedKeys.length
-      ? selectedKeys.map(k => SVC_META[k].name)
-      : ["Select Activity"];
+    const labels = selectedKeys.length ? selectedKeys.map(k => SVC_META[k].name) : ["Select Activity"];
     const pool = [...labels, ...labels];
     this.items = pool.map((label, i) => {
       const prev = this.items[i];
@@ -640,12 +643,10 @@ const FX_NODES = {
 
   function frame() {
     ctx.clearRect(0, 0, w, h);
-
     ctx.strokeStyle = "rgba(29, 92, 87, 0.065)";
     ctx.lineWidth = 1;
-    const step = 56;
-    for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    for (let x = 0; x < w; x += 56) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 56) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
     const { x: mx, y: my } = FX_NODES.mouse;
     const reach = 220;
@@ -655,7 +656,6 @@ const FX_NODES = {
       p.phase += 0.015;
       p.x += p.vx;
       p.y += p.vy + Math.sin(p.phase) * 0.14;
-
       const textW = ctx.measureText(p.label).width;
       if (p.x < 24) { p.x = 24; p.vx = Math.abs(p.vx); }
       if (p.x > w - textW - 24) { p.x = w - textW - 24; p.vx = -Math.abs(p.vx); }
@@ -674,15 +674,12 @@ const FX_NODES = {
         ctx.moveTo(anchorX, anchorY);
         ctx.lineTo(mx, my);
         ctx.stroke();
-
         ctx.fillStyle = `rgba(29, 92, 87, ${(0.28 + strength * 0.52).toFixed(2)})`;
       } else {
         ctx.fillStyle = "rgba(29, 92, 87, 0.22)";
       }
-
       ctx.fillText(p.label, p.x, p.y);
     });
-
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -695,8 +692,7 @@ function toggleGuide(btn) {
 }
 
 function populateCities() {
-  const sel = document.getElementById("citySel");
-  sel.innerHTML = CITIES[APP.tier].map(([c, s, m]) => `<option value="${m}">${c} (${s})</option>`).join("");
+  document.getElementById("citySel").innerHTML = CITIES[APP.tier].map(([c, s, m]) => `<option value="${m}">${c} (${s})</option>`).join("");
 }
 
 function selectedSvc() {
@@ -806,6 +802,13 @@ function renderDynGrid() {
   });
 }
 
+function syncQuoteModeUI() {
+  document.getElementById("qSummaryPane").style.display = APP.qmode === "summary" ? "block" : "none";
+  document.getElementById("qUploadPane").style.display = APP.qmode === "upload" ? "block" : "none";
+  const showItems = APP.qmode === "itemwise" || (APP.qmode === "upload" && APP.hasUpload);
+  document.getElementById("qItemPane").style.display = showItems ? "block" : "none";
+}
+
 function recalc() {
   const cityM = parseFloat(document.getElementById("citySel").value || 1);
   const area = Math.max(120, +document.getElementById("areaInp").value || 1000);
@@ -868,32 +871,62 @@ function recalc() {
   const bufPct = +document.getElementById("bufRange").value;
   document.getElementById("bufTxt").textContent = bufPct + "%";
   const bufAmt = base * (bufPct / 100);
-  const total = base + bufAmt;
+  const extrasAmt = document.getElementById("extrasChk").checked ? base * 0.04 : 0;
+  const sub = base + bufAmt + extrasAmt;
+  const gstAmt = document.getElementById("gstChk").checked ? sub * 0.18 : 0;
+  const total = sub + gstAmt;
   APP.lastTotal = total;
 
   document.getElementById("kpiBase").textContent = fmt(base);
   document.getElementById("kpiRate").textContent = `${fmt(base / area)} / sq ft`;
   document.getElementById("kpiTotal").textContent = fmt(total);
-  document.getElementById("kpiBuf").textContent = `${bufPct}% buffer (${fmt(bufAmt)})`;
+  document.getElementById("kpiBuf").textContent = `${bufPct}% buffer${extrasAmt ? " + 4% extras" : ""}${gstAmt ? " + 18% GST" : ""}`;
 
-  const qVal = parseFloat((document.getElementById("quoteInp").value || "").replace(/[^0-9.]/g, ""));
+  // Item-wise comparison table
+  let itemSum = 0;
+  document.getElementById("itemCompareBody").innerHTML = rows.map(([k, , , est]) => {
+    const val = parseFloat(APP.itemQuotes[k]) || 0;
+    itemSum += val;
+    const vTxt = val > 0 ? `${val - est >= 0 ? "+" : ""}${fmt(val - est)}` : "—";
+    const vCol = val <= 0 ? "var(--muted)" : val > est * 1.15 ? "var(--bad)" : val < est * 0.78 ? "var(--amber)" : "var(--ok)";
+    return `<tr>
+      <td><strong>${SVC_META[k].name}</strong></td>
+      <td>${fmt(est)}</td>
+      <td><input type="text" inputmode="numeric" data-iq="${k}" value="${APP.itemQuotes[k] || ""}" placeholder="Enter quoted amount" /></td>
+      <td style="font-weight:700;color:${vCol}">${vTxt}</td>
+    </tr>`;
+  }).join("");
+
+  document.querySelectorAll("[data-iq]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      APP.itemQuotes[inp.dataset.iq] = inp.value.replace(/[^0-9.]/g, "");
+      recalc();
+    });
+  });
+
+  // Determine active quote value for verdict
+  const useItemSum = APP.qmode === "itemwise" || (APP.qmode === "upload" && APP.hasUpload);
+  const qVal = useItemSum
+    ? itemSum
+    : parseFloat((document.getElementById("quoteInp").value || "").replace(/[^0-9.]/g, ""));
+
   const vEl = document.getElementById("kpiVerdict");
   const dEl = document.getElementById("kpiDetail");
   if (!qVal || qVal <= 0) {
     vEl.textContent = "Awaiting quote";
     vEl.style.color = "var(--muted)";
-    dEl.textContent = "Type a contractor quote above";
+    dEl.textContent = "Enter a quote above to compare";
   } else {
     const diff = qVal - total;
     const pct = Math.round((diff / (total || 1)) * 100);
     if (diff > total * 0.14) {
       vEl.textContent = "High vs. Estimate";
       vEl.style.color = "var(--bad)";
-      dEl.textContent = `+${fmt(diff)} (+${pct}%) above buffered band`;
+      dEl.textContent = `+${fmt(diff)} (+${pct}%) above benchmark`;
     } else if (diff < -total * 0.22) {
       vEl.textContent = "Check Exclusions";
       vEl.style.color = "var(--amber)";
-      dEl.textContent = `${fmt(diff)} (${pct}%) below buffered band`;
+      dEl.textContent = `${fmt(diff)} (${pct}%) below benchmark`;
     } else {
       vEl.textContent = "Within Fair Band";
       vEl.style.color = "var(--ok)";
@@ -910,18 +943,45 @@ function recalc() {
     ? checks.map((t, i) => `<li><input type="checkbox" id="chk_${i}" /><label for="chk_${i}" style="font-weight:500;cursor:pointer">${t}</label></li>`).join("")
     : `<li>Select at least one activity to see relevant checks.</li>`;
 
+  syncQuoteModeUI();
   return { rows, base, total };
 }
 
 function setQuote(f) { document.getElementById("quoteInp").value = Math.round((APP.lastTotal || 500000) * f); recalc(); }
 function clearQuote() { document.getElementById("quoteInp").value = ""; recalc(); }
 
+document.getElementById("quoteFile").addEventListener("change", e => {
+  const file = e.target.files?.[0];
+  const box = document.getElementById("filePreview");
+  if (!file) {
+    APP.hasUpload = false;
+    box.style.display = "none";
+    box.innerHTML = "";
+    syncQuoteModeUI();
+    return;
+  }
+  APP.hasUpload = true;
+  const url = URL.createObjectURL(file);
+  box.style.display = "block";
+  box.innerHTML = file.type === "application/pdf"
+    ? `<embed src="${url}" type="application/pdf" />`
+    : `<img src="${url}" alt="Uploaded quote preview" />`;
+  recalc();
+});
+
+document.querySelectorAll(".qmode-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".qmode-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  APP.qmode = b.dataset.qmode;
+  recalc();
+}));
+
 document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   APP.mode = b.dataset.mode;
   document.getElementById("areaLbl").textContent = APP.mode === "shop" ? "Shop Carpet Area (sq ft)" : "Carpet Area (sq ft)";
-  document.getElementById("modeTag").textContent = APP.mode === "shop" ? "Commercial / retail planning" : "Residential planning";
+  document.getElementById("modeTag").textContent = APP.mode === "shop" ? "Commercial / retail mode" : "Residential mode";
   recalc();
 }));
 
@@ -936,7 +996,7 @@ document.querySelectorAll(".tier-tab").forEach(b => b.addEventListener("click", 
 document.getElementById("citySel").addEventListener("change", recalc);
 document.getElementById("areaInp").addEventListener("input", () => { renderDynGrid(); recalc(); });
 document.querySelectorAll("#svcGrid input").forEach(cb => cb.addEventListener("change", () => { renderDynGrid(); recalc(); }));
-["ageInp", "timelineSel", "bufRange", "quoteInp"].forEach(id => {
+["ageInp", "timelineSel", "bufRange", "quoteInp", "gstChk", "extrasChk"].forEach(id => {
   document.getElementById(id).addEventListener("input", recalc);
   document.getElementById(id).addEventListener("change", recalc);
 });
@@ -946,19 +1006,19 @@ document.getElementById("csvBtn").addEventListener("click", () => {
   const city = document.getElementById("citySel").selectedOptions[0]?.text || "";
   const lines = [
     ["Mode", APP.mode], ["City", city],
-    ["Activity", "Scope", "Sourcing", "Estimate_INR"],
+    ["Activity", "Scope", "Sourcing", "Indicative_INR"],
     ...rows.map(([k, b, m, a]) => [SVC_META[k].name, b, m, Math.round(a)]),
     ["BASE_TOTAL", "", "", Math.round(base)],
-    ["TOTAL_WITH_BUFFER", "", "", Math.round(total)]
+    ["BENCHMARK_TOTAL", "", "", Math.round(total)]
   ];
   const blob = new Blob([lines.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")], { type: "text/csv" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "renovation-estimate.csv"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "best-renovation-comparison.csv"; a.click();
 });
 
 document.getElementById("copyBtn").addEventListener("click", async () => {
   const { base, total } = recalc();
   const city = document.getElementById("citySel").selectedOptions[0]?.text || "";
-  await navigator.clipboard?.writeText(`${city} (${APP.mode}) — Base: ${fmt(base)} | Buffered: ${fmt(total)} | Developed by Yashraj Ingole`);
+  await navigator.clipboard?.writeText(`B.E.S.T. (${city}, ${APP.mode}) — Base: ${fmt(base)} | Benchmark: ${fmt(total)} | Developed by Yashraj Ingole`);
   const btn = document.getElementById("copyBtn");
   btn.textContent = "Copied";
   setTimeout(() => btn.textContent = "Copy Summary", 1400);
