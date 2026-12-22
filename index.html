@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>India Home Renovation & Buffer Sanity Checker</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 16px 64px; }
+    .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+    .card { background:var(--card); border-radius:12px; padding:16px; border:1px solid #334155; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    select,input { width:100%; box-sizing:border-box; padding:8px 10px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:var(--text); }
+    .kpis { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); margin:16px 0; }
+    .kpi .val { font-size:22px; font-weight:700; margin-top:4px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { padding:10px 8px; border-bottom:1px solid #334155; text-align:left; }
+    .btn { background:var(--accent); color:#052e16; font-weight:700; border:0; padding:10px 14px; border-radius:8px; cursor:pointer; }
+    .note { font-size:12px; color:var(--muted); line-height:1.5; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Home Renovation &amp; Buffer Sanity Checker (India)</h1>
+  <p class="note">Indicative 2026 planning bands (not a binding BOQ). Verify dealer slabs &amp; local municipal/RWA rules before signing.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label>City Tier</label>
+        <select id="tier">
+          <option value="1.25">Tier 1 (Mumbai / NCR / Bengaluru)</option>
+          <option value="1.0" selected>Tier 2 (Pune / Nagpur / Indore)</option>
+          <option value="0.88">Tier 3 (Amravati / Smaller Cities)</option>
+        </select>
+      </div>
+      <div><label>Carpet Area (sq ft)</label><input id="area" type="number" value="1000" min="250" step="50"></div>
+      <div><label>Home Age (years)</label><input id="age" type="number" value="12" min="0" max="80"></div>
+      <div><label>Contractor Quote (₹, optional)</label><input id="quote" type="number" placeholder="e.g. 1400000"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="grid">
+      <div><label>Paint Brand &amp; Tier</label>
+        <select id="paint">
+          <option value="14">Economy / Distemper (₹14 base)</option>
+          <option value="24" selected>Asian/Berger Standard Emulsion (₹24 base)</option>
+          <option value="38">Royale/Luxury Washable (₹38 base)</option>
+        </select>
+      </div>
+      <div><label>Service Model</label>
+        <select id="service">
+          <option value="1.22">Turnkey / Managed Contractor (+22%)</option>
+          <option value="1.0" selected>Split (Labour + Direct Material)</option>
+        </select>
+      </div>
+      <div><label>Electrical Brand Tier</label>
+        <select id="elecTier">
+          <option value="0.85">Value (Anchor/Standard)</option>
+          <option value="1.0" selected>Mid (Polycab/Finolex/GM)</option>
+          <option value="1.28">Premium (Havells/Legrand)</option>
+        </select>
+      </div>
+      <div><label>Surprise Buffer (%)</label><input id="bufferPct" type="number" value="15" min="5" max="40"></div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <label><input id="hacking" type="checkbox" checked style="width:auto"> Old tile/plaster hacking &amp; malba</label>
+      <label><input id="waterproof" type="checkbox" checked style="width:auto"> Wet-area waterproofing &amp; pond test</label>
+      <label><input id="carpentry" type="checkbox" checked style="width:auto"> Doors, hardware &amp; modular allowance</label>
+      <label><input id="savingToggle" type="checkbox" checked style="width:auto"> Show buy-direct savings tip</label>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><div class="note">Base Scope</div><div class="val" id="baseOut">—</div></div>
+    <div class="card kpi"><div class="note">With Surprise Buffer</div><div class="val" id="totalOut">—</div></div>
+    <div class="card kpi"><div class="note">Quote Sanity Check</div><div class="val" id="deltaOut">—</div></div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>Bucket</th><th>Estimated (₹)</th><th>Watch-out</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn" id="csvBtn">Export CSV</button>
+      <span class="note" id="tipOut"></span>
+    </div>
+  </div>
+</div>
+<script>
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+function calc() {
+  const tier = +document.getElementById('tier').value;
+  const area = Math.max(200, +document.getElementById('area').value || 1000);
+  const age = Math.max(0, +document.getElementById('age').value || 0);
+  const quote = +document.getElementById('quote').value || 0;
+  const paintRate = +document.getElementById('paint').value;
+  const svc = +document.getElementById('service').value;
+  const elecTier = +document.getElementById('elecTier').value;
+  const bufPct = Math.max(0, +document.getElementById('bufferPct').value || 15) / 100;
+  const ageMult = age > 15 ? 1.25 : age > 8 ? 1.12 : 1.0;
+
+  const paintArea = area * 2.4;
+  const items = [
+    ['Painting (incl. putty/primer)', paintArea * paintRate * tier * svc, 'Confirm coats & ceiling exclusion'],
+    ['Electrical, DB & fixtures', area * 140 * elecTier * svc, 'Insist on RCCB + copper gauge sheet'],
+    ['Doors, hardware & carpentry', document.getElementById('carpentry').checked ? area * 420 * tier * svc : 0, 'Separate SS hinges/channels from wood'],
+    ['Hacking, malba & society rules', document.getElementById('hacking').checked ? area * 95 * tier * ageMult : 0, 'Lock lift-protection & carting upfront'],
+    ['Waterproofing & wet-area prep', document.getElementById('waterproof').checked ? area * 85 * ageMult : 0, 'Mandate 24–48 hr pond test before tiling']
+  ];
+  const base = items.reduce((s, x) => s + x[1], 0);
+  const total = base * (1 + bufPct);
+
+  document.getElementById('baseOut').textContent = fmt(base);
+  document.getElementById('totalOut').textContent = fmt(total);
+  const deltaEl = document.getElementById('deltaOut');
+  if (!quote) { deltaEl.textContent = 'Enter quote'; deltaEl.style.color = '#94a3b8'; }
+  else {
+    const diff = quote - total;
+    deltaEl.textContent = (diff > 0 ? '+' : '') + fmt(diff) + (diff > 0 ? ' high' : ' fair');
+    deltaEl.style.color = diff > total * 0.15 ? '#ef4444' : diff < -total * 0.25 ? '#f59e0b' : '#22c55e';
+  }
+  document.getElementById('rows').innerHTML = items.map(([k,v,w]) => `<tr><td>${k}</td><td>${fmt(v)}</td><td class="note">${w}</td></tr>`).join('');
+  document.getElementById('tipOut').textContent = document.getElementById('savingToggle').checked
+    ? 'Tip: Buying paint/wire/sanitary directly with contractor GST/dealer pass-through often trims 8–18% vs. lump-sum markups.' : '';
+  return items;
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+document.getElementById('csvBtn').addEventListener('click', () => {
+  const rows = [['Bucket','Estimated_INR','Watchout'], ...calc()];
+  const blob = new Blob([rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'renovation-estimate.csv'; a.click();
+});
+calc();
+</script>
+</body>
+</html>
