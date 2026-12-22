@@ -3,32 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>B.E.S.T. — Home &amp; Shop Renovation Estimate Determiner</title>
+  <title>B.E.S.T. — Home &amp; Shop Renovation Companion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #edf6f1;
+      --paper: #f3fbf7;
       --surface: #ffffff;
-      --surface-warm: #fbfdfb;
-      --ink: #1b2430;
-      --muted: #586575;
-      --line: #d2dfd8;
-      --accent: #1d5c57;
-      --accent-soft: #e6f2f0;
-      --plum: #4a3f6b;
-      --plum-soft: #efecf7;
-      --amber: #9a5b13;
-      --ok: #1b6b43;
-      --bad: #9f2a2a;
+      --surface-warm: #f7fcfa;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cce3d8;
+      --accent: #0f766e;
+      --accent-soft: #dcf5ef;
+      --plum: #5b4b8a;
+      --plum-soft: #f0ecfc;
+      --amber: #b45309;
+      --ok: #047857;
+      --bad: #be123c;
       --radius: 16px;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: #edf6f1;
+      background: #f3fbf7;
       color: var(--ink);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
@@ -54,7 +54,7 @@
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 28px 30px;
-      box-shadow: 0 14px 34px rgba(27, 36, 48, 0.05);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
     }
     .hero-bar {
       display: flex;
@@ -108,7 +108,7 @@
       border-radius: var(--radius);
       padding: 22px 24px;
       margin-top: 16px;
-      box-shadow: 0 8px 24px rgba(27, 36, 48, 0.035);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
     .card-head {
       display: flex;
@@ -154,7 +154,7 @@
     input[type="number"]:focus, input[type="text"]:focus, select:focus {
       border-color: var(--accent);
       background: #fff;
-      box-shadow: 0 0 0 3px rgba(29, 92, 87, 0.14);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
     .q-wrap { position: relative; display: inline-flex; align-items: center; }
@@ -182,7 +182,7 @@
       padding: 11px 13px;
       font-size: 12.5px;
       line-height: 1.5;
-      box-shadow: 0 14px 30px rgba(27, 36, 48, 0.16);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.15);
       pointer-events: none;
     }
     .q-wrap:hover .q-tip, .q-wrap:focus-within .q-tip { display: block; }
@@ -212,7 +212,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .d-card.paint-hl { border: 2px solid var(--accent); background: #f3f9f8; }
+    .d-card.paint-hl { border: 2px solid var(--accent); background: #eefaf5; }
     .d-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; }
     .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--plum-soft); color: var(--plum); font-weight: 700; }
     .d-group { display: flex; flex-direction: column; gap: 6px; }
@@ -229,8 +229,8 @@
     .guide-row.open .guide-panel { display: block; }
 
     .quote-box {
-      background: linear-gradient(145deg, #f3f8f7, #f5f3fa);
-      border: 1.5px solid #c9d9d6;
+      background: linear-gradient(145deg, #eefaf5, #f5f2fc);
+      border: 1.5px solid #bfe0d3;
       border-radius: 14px;
       padding: 16px;
     }
@@ -317,7 +317,7 @@
         <button type="button" class="mode-btn" data-mode="shop">Shop / Commercial</button>
       </div>
     </div>
-    <h1>Home &amp; Shop Renovation Estimate Determiner</h1>
+    <h1>B.E.S.T. — Home &amp; Shop Renovation Companion</h1>
     <p class="hero-copy">
       A calm, practical budget check before you hand over an advance—built to help homeowners and shop owners see what a fair scope costs, which materials actually drive the bill, and whether a contractor’s quote holds up.
     </p>
@@ -643,7 +643,7 @@ const FX_NODES = {
 
   function frame() {
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(29, 92, 87, 0.065)";
+    ctx.strokeStyle = "rgba(15, 118, 110, 0.065)";
     ctx.lineWidth = 1;
     for (let x = 0; x < w; x += 56) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
     for (let y = 0; y < h; y += 56) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
@@ -668,15 +668,15 @@ const FX_NODES = {
 
       if (dist < reach) {
         const strength = 1 - dist / reach;
-        ctx.strokeStyle = `rgba(29, 92, 87, ${(strength * 0.55).toFixed(2)})`;
+        ctx.strokeStyle = `rgba(15, 118, 110, ${(strength * 0.55).toFixed(2)})`;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(anchorX, anchorY);
         ctx.lineTo(mx, my);
         ctx.stroke();
-        ctx.fillStyle = `rgba(29, 92, 87, ${(0.28 + strength * 0.52).toFixed(2)})`;
+        ctx.fillStyle = `rgba(15, 118, 110, ${(0.30 + strength * 0.55).toFixed(2)})`;
       } else {
-        ctx.fillStyle = "rgba(29, 92, 87, 0.22)";
+        ctx.fillStyle = "rgba(15, 118, 110, 0.24)";
       }
       ctx.fillText(p.label, p.x, p.y);
     });
@@ -882,7 +882,6 @@ function recalc() {
   document.getElementById("kpiTotal").textContent = fmt(total);
   document.getElementById("kpiBuf").textContent = `${bufPct}% buffer${extrasAmt ? " + 4% extras" : ""}${gstAmt ? " + 18% GST" : ""}`;
 
-  // Item-wise comparison table
   let itemSum = 0;
   document.getElementById("itemCompareBody").innerHTML = rows.map(([k, , , est]) => {
     const val = parseFloat(APP.itemQuotes[k]) || 0;
@@ -904,7 +903,6 @@ function recalc() {
     });
   });
 
-  // Determine active quote value for verdict
   const useItemSum = APP.qmode === "itemwise" || (APP.qmode === "upload" && APP.hasUpload);
   const qVal = useItemSum
     ? itemSum
@@ -985,8 +983,8 @@ document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", 
   recalc();
 }));
 
-document.querySelectorAll(".tier-tab").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".tier-tab").forEach(x => x.classList.remove("active"));
+document.querySelectorAll(".tier-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tier-btn").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   APP.tier = b.dataset.tier;
   populateCities();
