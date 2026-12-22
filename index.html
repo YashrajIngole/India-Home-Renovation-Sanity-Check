@@ -3,41 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Cost & Scope Sanity Studio — India | Developed by Yashraj Ingole</title>
+  <title>Home Renovation Estimate Determiner and Quote Sanity Checker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-a: #e8f5f1;
-      --bg-b: #eef4ff;
-      --bg-c: #fff8eb;
-      --card: rgba(255, 255, 255, 0.88);
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: rgba(15, 23, 42, 0.12);
-      --teal: #0d9488;
-      --teal-dark: #0f766e;
-      --indigo: #4f46e5;
-      --amber: #d97706;
-      --rose: #dc2626;
-      --emerald: #059669;
-      --radius: 18px;
+      --paper: #f6f3ec;
+      --surface: #ffffff;
+      --surface-warm: #fbf9f5;
+      --ink: #1b2430;
+      --muted: #586575;
+      --line: #dcd6ca;
+      --accent: #1d5c57;
+      --accent-soft: #e6f2f0;
+      --plum: #4a3f6b;
+      --plum-soft: #efecf7;
+      --amber: #9a5b13;
+      --ok: #1b6b43;
+      --bad: #9f2a2a;
+      --radius: 16px;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
+      background: var(--paper);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 12% 10%, var(--bg-a), transparent 45%),
-                  radial-gradient(circle at 88% 18%, var(--bg-b), transparent 45%),
-                  radial-gradient(circle at 50% 95%, var(--bg-c), transparent 55%),
-                  #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
     }
-    #fxCanvas {
+    #canvasBg {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -45,391 +42,340 @@
       z-index: 0;
       pointer-events: none;
     }
-    .page {
+    .wrap {
       position: relative;
       z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
       padding: 28px 18px 72px;
     }
-
-    /* Hero */
     .hero {
-      background: var(--card);
-      backdrop-filter: blur(14px);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 28px 30px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 14px 34px rgba(27, 36, 48, 0.05);
     }
-    .hero-top {
+    .hero-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 12px;
     }
-    .tag {
+    .kicker {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--teal-dark);
-      background: rgba(13, 148, 136, 0.12);
+      color: var(--accent);
+      background: var(--accent-soft);
       padding: 6px 12px;
       border-radius: 999px;
     }
-    .mode-switch {
+    .mode-toggle {
       display: inline-flex;
-      background: rgba(15, 23, 42, 0.06);
-      padding: 4px;
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      padding: 3px;
       border-radius: 999px;
-      gap: 4px;
+      gap: 3px;
     }
     .mode-btn {
       border: 0;
       background: transparent;
-      padding: 7px 14px;
-      border-radius: 999px;
+      color: var(--muted);
       font-weight: 700;
       font-size: 13px;
-      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: 0.2s;
     }
     .mode-btn.active {
-      background: #fff;
-      color: var(--ink);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      background: var(--accent);
+      color: #fff;
     }
     h1 {
       margin: 0 0 8px;
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(28px, 4.2vw, 42px);
-      line-height: 1.12;
+      font-size: clamp(27px, 4vw, 40px);
+      line-height: 1.14;
       letter-spacing: -0.02em;
     }
-    .hero p {
+    .hero-copy {
       margin: 0;
       color: var(--muted);
       font-size: 15px;
       line-height: 1.6;
-      max-width: 780px;
+      max-width: 820px;
     }
 
-    /* Sections */
-    .panel {
-      background: var(--card);
-      backdrop-filter: blur(14px);
+    .card {
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 22px 24px;
       margin-top: 16px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 24px rgba(27, 36, 48, 0.035);
     }
-    .panel-head {
+    .card-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .panel h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .panel-meta { font-size: 13px; color: var(--muted); }
+    .card h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .card-sub { font-size: 13px; color: var(--muted); }
 
-    /* Tabs */
-    .tier-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tier-tab {
+    .tier-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tier-btn {
       border: 1px solid var(--line);
-      background: #fff;
+      background: var(--surface-warm);
       color: var(--ink);
       padding: 9px 16px;
-      border-radius: 12px;
-      font-weight: 700;
+      border-radius: 11px;
       font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.18s;
     }
-    .tier-tab.active {
-      background: linear-gradient(135deg, var(--teal), var(--indigo));
+    .tier-btn.active {
+      background: var(--plum);
+      border-color: var(--plum);
       color: #fff;
-      border-color: transparent;
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
     }
 
-    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-4 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); }
+    .grid-2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .field { position: relative; }
-    .lbl-line { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .lbl-row { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
     label { font-size: 13px; font-weight: 700; color: var(--ink); }
-    .sub-note { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
 
-    input[type="number"], select {
+    input[type="number"], input[type="text"], select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: var(--surface-warm);
       color: var(--ink);
       font-size: 14px;
       font-weight: 600;
       outline: none;
-      transition: 0.15s;
     }
-    input[type="number"]:focus, select:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(29, 92, 87, 0.14);
     }
 
-    /* Question mark hover popover */
-    .q-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(79, 70, 229, 0.12);
-      color: var(--indigo);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: help;
-      user-select: none;
-      flex: 0 0 auto;
+    .q-wrap { position: relative; display: inline-flex; align-items: center; }
+    .q-dot {
+      width: 19px; height: 19px; border-radius: 50%;
+      border: 1px solid #b9c5d4;
+      background: var(--plum-soft);
+      color: var(--plum);
+      font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: help; user-select: none;
     }
-    .q-pop {
+    .q-tip {
       display: none;
       position: absolute;
-      left: 0;
-      top: calc(100% + 6px);
-      z-index: 40;
-      width: min(320px, 86vw);
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 12px 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(100% + 10px);
+      z-index: 200;
+      width: min(310px, 84vw);
+      background: var(--accent-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--accent);
       border-radius: 12px;
+      padding: 11px 13px;
       font-size: 12.5px;
       line-height: 1.5;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 14px 30px rgba(27, 36, 48, 0.16);
+      pointer-events: none;
     }
-    .q-wrap:hover .q-pop, .q-wrap.open .q-pop { display: block; }
+    .q-wrap:hover .q-tip, .q-wrap:focus-within .q-tip { display: block; }
+    .card.top-card .q-tip {
+      bottom: auto;
+      top: calc(100% + 10px);
+    }
 
-    /* Services */
-    .svc-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); }
+    .svc-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .svc-pill {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 13px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.16s;
+      display: flex; align-items: center; gap: 9px;
+      padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface-warm);
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     .svc-pill:has(input:checked) {
-      border-color: var(--teal);
-      background: linear-gradient(135deg, rgba(13,148,136,0.12), rgba(79,70,229,0.08));
-      color: var(--teal-dark);
-      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    .svc-pill input { accent-color: var(--teal); width: 16px; height: 16px; margin: 0; }
+    .svc-pill input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
 
-    /* Dynamic Cards */
-    .dyn-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); }
+    .dyn-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .d-card {
-      background: #fff;
+      background: var(--surface-warm);
       border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 15px;
-      transition: 0.18s;
-    }
-    .d-card.paint-active {
-      border: 2px solid var(--teal);
-      box-shadow: 0 10px 26px rgba(13, 148, 136, 0.14);
-    }
-    .d-title { font-size: 14.5px; font-weight: 800; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
-    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(15,23,42,0.06); color: var(--muted); font-weight: 700; }
-
-    /* Wall measurement clickable guide */
-    .guide-list { display: grid; gap: 8px; }
-    .guide-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      overflow: hidden;
-    }
-    .guide-btn {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      padding: 12px 14px;
-      text-align: left;
-      font-weight: 700;
-      font-size: 13.5px;
-      color: var(--ink);
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
+      flex-direction: column;
+      gap: 10px;
     }
-    .guide-body {
-      display: none;
-      padding: 0 14px 13px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .guide-item.open .guide-body { display: block; }
+    .d-card.paint-hl { border: 2px solid var(--accent); background: #f3f9f8; }
+    .d-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; }
+    .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--plum-soft); color: var(--plum); font-weight: 700; }
+    .d-group { display: flex; flex-direction: column; gap: 6px; }
+    .d-materials { font-size: 12px; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 9px 11px; line-height: 1.45; }
 
-    /* KPIs */
+    .guide-list { display: grid; gap: 9px; }
+    .guide-row { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-warm); overflow: hidden; }
+    .guide-btn {
+      width: 100%; border: 0; background: transparent; padding: 13px 15px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 13.5px; color: var(--ink); cursor: pointer; text-align: left;
+    }
+    .guide-panel { display: none; padding: 0 15px 14px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .guide-row.open .guide-panel { display: block; }
+
+    .quote-box {
+      background: linear-gradient(145deg, #f3f8f7, #f5f3fa);
+      border: 1.5px solid #c9d9d6;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .quick-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .q-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 16px; }
     .kpi {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px 18px;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 15px; padding: 17px 18px; position: relative;
     }
-    .kpi .k-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .kpi .k-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .kpi .k-lbl { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .kpi .k-val { font-size: 24px; font-weight: 800; margin-top: 6px; }
     .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    .quick-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
-    .q-btn {
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Table */
     .t-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 13.5px; }
     th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; }
     th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
-    /* Checklist */
-    .chk-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .chk-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
     .chk-list li {
       display: flex; gap: 10px; align-items: flex-start;
-      background: #fff; border: 1px solid var(--line); border-radius: 12px;
-      padding: 11px 13px; font-size: 13.5px; line-height: 1.45;
+      background: var(--surface-warm); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5;
     }
-    .chk-list input { margin-top: 2px; accent-color: var(--teal); }
+    .chk-list input { margin-top: 3px; accent-color: var(--accent); }
 
     .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .btn {
-      border: 0; border-radius: 12px; padding: 11px 18px;
-      font-weight: 800; font-size: 13.5px; cursor: pointer;
-      background: linear-gradient(135deg, var(--teal), var(--indigo)); color: #fff;
+      border: 0; border-radius: 11px; padding: 11px 18px;
+      background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer;
     }
-    .btn.alt { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn.sec { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 
-    footer {
+    .maker-footer {
       margin-top: 28px;
-      padding: 18px 22px;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: linear-gradient(120deg, var(--accent-soft), var(--plum-soft));
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
+      align-items: center;
+      gap: 14px;
     }
-    footer strong { color: var(--ink); }
+    .maker-credit {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #fff; border: 1px solid var(--line);
+      padding: 9px 15px; border-radius: 999px;
+      font-weight: 800; color: var(--accent); font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
-<canvas id="fxCanvas"></canvas>
+<canvas id="canvasBg"></canvas>
 
-<div class="page">
+<div class="wrap">
   <header class="hero">
-    <div class="hero-top">
-      <span class="tag">Cost &amp; Scope Sanity Studio · India</span>
-      <div class="mode-switch" role="group" aria-label="Property Mode">
+    <div class="hero-bar">
+      <span class="kicker">India Cost &amp; Scope Advisory</span>
+      <div class="mode-toggle" role="group" aria-label="Property type">
         <button type="button" class="mode-btn active" data-mode="residential">Home / Residential</button>
         <button type="button" class="mode-btn" data-mode="shop">Shop / Commercial</button>
       </div>
     </div>
-    <h1>Renovation Budget &amp; Quote Sanity Checker</h1>
-    <p>
-      Enter your space, brand choices, timeline, and contractor quote to spot missing scope, compare tiers across India, and get an activity-specific execution checklist.
+    <h1>Home Renovation Estimate Determiner and Quote Sanity Checker</h1>
+    <p class="hero-copy">
+      A calm, practical budget check before you hand over an advance—built to help homeowners and shop owners see what a fair scope costs, which materials actually drive the bill, and whether a contractor’s quote holds up.
     </p>
   </header>
 
-  <!-- 1. Location & Space -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>1. Location &amp; Space</h2>
-      <span class="panel-meta" id="modeNote">Residential planning mode</span>
+  <section class="card top-card">
+    <div class="card-head">
+      <h2>1. City Tier, Space &amp; Schedule</h2>
+      <span class="card-sub" id="modeTag">Residential planning</span>
     </div>
     <div class="tier-tabs" id="tierTabs">
-      <button type="button" class="tier-tab active" data-tier="tier1">Tier 1 Cities</button>
-      <button type="button" class="tier-tab" data-tier="tier2">Tier 2 Cities</button>
-      <button type="button" class="tier-tab" data-tier="tier3">Tier 3 Cities &amp; Towns</button>
+      <button type="button" class="tier-btn active" data-tier="tier1">Tier 1 Cities</button>
+      <button type="button" class="tier-btn" data-tier="tier2">Tier 2 Cities</button>
+      <button type="button" class="tier-btn" data-tier="tier3">Tier 3 Cities &amp; Towns</button>
     </div>
-    <div class="grid">
-      <div class="field q-wrap">
-        <div class="lbl-line">
+    <div class="grid-4">
+      <div class="field">
+        <div class="lbl-row">
           <label for="citySel">City (State-wise)</label>
-          <span class="q-mark">?</span>
-          <div class="q-pop">City cost indices reflect local mason wages, transport lead times, and regional material availability across India.</div>
+          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Mason wages, freight charges, and dealer discounts shift by state and city tier.</span></span>
         </div>
         <select id="citySel"></select>
       </div>
 
-      <div class="field q-wrap">
-        <div class="lbl-line">
+      <div class="field">
+        <div class="lbl-row">
           <label for="areaInp" id="areaLbl">Carpet Area (sq ft)</label>
-          <span class="q-mark">?</span>
-          <div class="q-pop"><strong>Carpet Area:</strong> Usable floor area inside walls excluding outer wall thickness, balconies, and common lobbies.<br><em>Built-up ≈ Carpet + 15–20% · Super Built-up ≈ Carpet + 30–40%.</em></div>
+          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Usable floor area inside your walls—excluding outer walls, balconies, and shared lobbies.</span></span>
         </div>
         <input id="areaInp" type="number" inputmode="numeric" value="1000" min="120" step="25" />
       </div>
 
-      <div class="field q-wrap">
-        <div class="lbl-line">
+      <div class="field">
+        <div class="lbl-row">
           <label for="ageInp">Property Age (years)</label>
-          <span class="q-mark">?</span>
-          <div class="q-pop">Older properties are more likely to need plaster repairs, crack stitching, conduit checks, or wet-area resealing.</div>
+          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Older walls and wet zones more often need crack repair, plaster patching, or line checks.</span></span>
         </div>
         <input id="ageInp" type="number" inputmode="numeric" value="10" min="0" max="100" />
       </div>
 
-      <div class="field q-wrap">
-        <div class="lbl-line">
+      <div class="field">
+        <div class="lbl-row">
           <label for="timelineSel">Target Timeline</label>
-          <span class="q-mark">?</span>
-          <div class="q-pop">Compressed schedules can raise overtime labour or expedited freight; relaxed schedules allow better dealer sourcing.</div>
+          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Tighter schedules can add overtime or rush deliveries; flexible timelines help negotiate rates.</span></span>
         </div>
         <select id="timelineSel">
           <option value="fast">Fast-Track (3–5 weeks)</option>
           <option value="normal" selected>Standard (6–10 weeks)</option>
-          <option value="relaxed">Phased / Flexible (10+ weeks)</option>
+          <option value="relaxed">Flexible (10+ weeks)</option>
         </select>
       </div>
     </div>
   </section>
 
-  <!-- 2. Scope Selection -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>2. Select Activities</h2>
-      <span class="panel-meta">Inputs and checklist update live for every selection</span>
+  <section class="card">
+    <div class="card-head">
+      <h2>2. Choose Activities</h2>
+      <span class="card-sub">Materials, inputs, and reminders adapt to your selection</span>
     </div>
     <div class="svc-grid" id="svcGrid">
       <label class="svc-pill"><input type="checkbox" value="painting" checked /> Painting &amp; Putty</label>
@@ -439,84 +385,70 @@
       <label class="svc-pill"><input type="checkbox" value="ceiling" /> False Ceiling</label>
       <label class="svc-pill"><input type="checkbox" value="tiling" checked /> Tiling &amp; Flooring</label>
       <label class="svc-pill"><input type="checkbox" value="plumbing" /> Plumbing &amp; Sanitary</label>
-      <label class="svc-pill"><input type="checkbox" value="doors" checked /> Doors / Shutters &amp; Hardware</label>
+      <label class="svc-pill"><input type="checkbox" value="doors" checked /> Doors &amp; Hardware</label>
       <label class="svc-pill"><input type="checkbox" value="furniture" /> Wood / Modular Units</label>
       <label class="svc-pill"><input type="checkbox" value="grills" /> MS Grills &amp; Railings</label>
     </div>
   </section>
 
-  <!-- 3. Dynamic Activity Inputs -->
-  <section class="panel">
-    <div class="panel-head">
+  <section class="card">
+    <div class="card-head">
       <h2>3. Activity Specifications &amp; Sourcing</h2>
-      <span class="panel-meta">Brand, condition, and self-buy vs. vendor-supply controls</span>
+      <span class="card-sub">Each card shows the exact materials and sourcing choice for that work</span>
     </div>
-    <div class="dyn-cards" id="dynCards"></div>
+    <div class="dyn-grid" id="dynGrid"></div>
   </section>
 
-  <!-- 4. Wall Measurement Guide (Clickable) -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>4. How Walls Are Measured (Click to Check Your Contractor)</h2>
-      <span class="panel-meta">Compare your quote method against common site practices</span>
+  <section class="card">
+    <div class="card-head">
+      <h2>4. How Walls Are Measured</h2>
+      <span class="card-sub">Tap a row to check whether your contractor’s billing matches</span>
     </div>
-    <div class="guide-list" id="wallGuide">
-      <div class="guide-item">
-        <button type="button" class="guide-btn" onclick="toggleGuide(this)">
-          <span>1. Net Paintable Area vs. Carpet Multiplier</span><span>+</span>
-        </button>
-        <div class="guide-body">Many estimators approximate interior walls at 2.2x–2.6x carpet area for quick budgeting, while final billing uses actual measured wall lengths minus agreed deductions.</div>
+    <div class="guide-list">
+      <div class="guide-row">
+        <button type="button" class="guide-btn" onclick="toggleGuide(this)"><span>Net Paintable Wall Area vs. Carpet Factor</span><span>+</span></button>
+        <div class="guide-panel">Early budgets often estimate interior walls around 2.2x–2.6x carpet area; final bills should reflect actual measured wall dimensions.</div>
       </div>
-      <div class="guide-item">
-        <button type="button" class="guide-btn" onclick="toggleGuide(this)">
-          <span>2. Door &amp; Window Opening Deductions</span><span>+</span>
-        </button>
-        <div class="guide-body">Clarify whether openings under 0.5 sq m are deducted or ignored, and confirm whether reveals/jambs are billed separately.</div>
+      <div class="guide-row">
+        <button type="button" class="guide-btn" onclick="toggleGuide(this)"><span>Door &amp; Window Opening Deductions</span><span>+</span></button>
+        <div class="guide-panel">Confirm upfront whether small openings are deducted and whether reveals/jambs are billed separately.</div>
       </div>
-      <div class="guide-item">
-        <button type="button" class="guide-btn" onclick="toggleGuide(this)">
-          <span>3. Putty, Primer &amp; Coat Counts</span><span>+</span>
-        </button>
-        <div class="guide-body">Putty leveling on uneven plaster behaves differently from a fresh skim coat; verify exact coats before approving bills.</div>
+      <div class="guide-row">
+        <button type="button" class="guide-btn" onclick="toggleGuide(this)"><span>Putty, Primer &amp; Coat Counts</span><span>+</span></button>
+        <div class="guide-panel">Uneven plaster needs heavier putty leveling before primer; record coat counts on your work order.</div>
       </div>
     </div>
   </section>
 
-  <!-- 5. Buffer & Contractor Quote Check -->
-  <section class="panel">
-    <div class="panel-head">
+  <section class="card">
+    <div class="card-head">
       <h2>5. Surprise Buffer &amp; Contractor Quote Check</h2>
-      <span class="panel-meta">Test your contractor’s total against the buffered estimate</span>
+      <span class="card-sub">Compare your contractor’s figure against a buffered estimate</span>
     </div>
-    <div class="grid">
-      <div class="field q-wrap">
-        <div class="lbl-line">
-          <label for="bufferRange">Surprise Buffer: <span id="bufPctTxt">15%</span></label>
-          <span class="q-mark">?</span>
-          <div class="q-pop">Covers hidden dampness, leveling corrections, mid-project additions, and freight variances. Typical range: 5%–35%.</div>
+    <div class="grid-2">
+      <div class="field">
+        <div class="lbl-row">
+          <label for="bufRange">Surprise Buffer: <span id="bufTxt">15%</span></label>
+          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Room for hidden dampness, slab corrections, minor scope shifts, and freight changes (5%–35%).</span></span>
         </div>
-        <input id="bufferRange" type="range" min="5" max="35" step="1" value="15" />
-        <div class="sub-note">5–10% fresh · 15–20% aging · 25–35% heavy repairs</div>
+        <input id="bufRange" type="range" min="5" max="35" step="1" value="15" />
       </div>
-
-      <div class="field q-wrap">
-        <div class="lbl-line">
-          <label for="quoteInput">Contractor Quote</label>
-          <span class="q-mark">?</span>
-          <div class="q-pop">Enter the total figure quoted by your contractor to compare directly against your buffered estimate.</div>
+      <div class="quote-box">
+        <div class="lbl-row">
+          <label for="quoteInp">Contractor Quote</label>
+          <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Type the lump-sum or total figure quoted by your contractor to see how it compares.</span></span>
         </div>
-        <input id="quoteInput" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1250000" />
+        <input id="quoteInp" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter quote, e.g. 1250000" />
         <div class="quick-row">
-          <button type="button" class="q-btn" onclick="applyQuoteFactor(0.85)">-15%</button>
-          <button type="button" class="q-btn" onclick="applyQuoteFactor(1.0)">100%</button>
-          <button type="button" class="q-btn" onclick="applyQuoteFactor(1.25)">+25%</button>
-          <button type="button" class="q-btn" onclick="clearQuoteInput()">Clear</button>
+          <button type="button" class="q-btn" onclick="setQuote(0.85)">-15%</button>
+          <button type="button" class="q-btn" onclick="setQuote(1.0)">Match</button>
+          <button type="button" class="q-btn" onclick="setQuote(1.25)">+25%</button>
+          <button type="button" class="q-btn" onclick="clearQuote()">Clear</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- KPIs -->
   <div class="kpis">
     <div class="kpi">
       <div class="k-lbl">Base Estimate</div>
@@ -524,7 +456,10 @@
       <div class="k-sub" id="kpiRate">—</div>
     </div>
     <div class="kpi">
-      <div class="k-lbl">With Surprise Buffer</div>
+      <div class="k-lbl">
+        <span>With Surprise Buffer</span>
+        <span class="q-wrap" tabindex="0"><span class="q-dot">?</span><span class="q-tip">Base estimate plus your chosen contingency percentage.</span></span>
+      </div>
       <div class="k-val" id="kpiTotal">—</div>
       <div class="k-sub" id="kpiBuf">—</div>
     </div>
@@ -535,43 +470,36 @@
     </div>
   </div>
 
-  <!-- Breakdown -->
-  <section class="panel">
-    <div class="panel-head">
+  <section class="card">
+    <div class="card-head">
       <h2>Itemized Breakdown</h2>
-      <span class="panel-meta">Indicative planning bands · verify local dealer invoices</span>
+      <span class="card-sub">Indicative Indian planning bands</span>
     </div>
     <div class="t-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Activity</th>
-            <th>Basis &amp; Product</th>
-            <th>Sourcing</th>
-            <th>Estimate</th>
-          </tr>
+          <tr><th>Activity</th><th>Scope &amp; Spec</th><th>Sourcing</th><th>Estimate</th></tr>
         </thead>
-        <tbody id="breakdownBody"></tbody>
+        <tbody id="bodyRows"></tbody>
       </table>
     </div>
     <div class="btn-row">
       <button type="button" class="btn" id="csvBtn">Export CSV</button>
-      <button type="button" class="btn alt" id="copyBtn">Copy Summary</button>
+      <button type="button" class="btn sec" id="copyBtn">Copy Summary</button>
     </div>
   </section>
 
-  <!-- Dynamic Activity Checklist -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Dynamic Post-Estimation Checklist</h2>
-      <span class="panel-meta">Tailored automatically to your selected activities</span>
+  <section class="card">
+    <div class="card-head">
+      <h2>Checklist to Remember</h2>
+      <span class="card-sub">Matched strictly to your selected activities</span>
     </div>
-    <ul class="chk-list" id="dynamicChecklist"></ul>
+    <ul class="chk-list" id="chkList"></ul>
   </section>
 
-  <footer>
-    <div>Indicative planning guidance only; confirm GST, RWA/municipal approvals, and dealer quotes before signing.</div>
-    <div>Developed by <strong>Yashraj Ingole</strong></div>
+  <footer class="maker-footer">
+    <div>Indicative planning guidance only. Confirm GST, local approvals, and dealer quotes before signing.</div>
+    <div class="maker-credit">Developed by Yashraj Ingole</div>
   </footer>
 </div>
 
@@ -604,17 +532,57 @@ const CITIES = {
   ]
 };
 
-const CHECKLIST_BY_SVC = {
-  painting: "Confirm putty/primer batch codes, moisture meter reading before application, and ceiling deduction rules.",
-  waterproofing: "Verify chemical brand/coat count, seal pipe penetrations first, and log a 24–48 hr pond test.",
-  electrical: "Collect wire gauge chart, confirm earthing & RCCB rating, and photograph concealed conduits before closing.",
-  lighting: "Confirm driver wattage/accessibility, fixture mounting heights, and dimming compatibility.",
-  ceiling: "Verify channel spacing, expansion gaps, and light-cutout pricing before framing.",
-  tiling: "Inspect tile shade/lot numbers across boxes, check spacer/grout lines, and test for hollow spots.",
-  plumbing: "Pressure-test concealed supply lines and verify angle-valve & trap warranties.",
-  doors: "Check core ply/frame seasoning, hardware finish (SS grade), and clearance over finished floor.",
-  furniture: "Approve shop drawings, edge-banding tape, and soft-close channel specs before cutting.",
-  grills: "Confirm steel section weight/gauge, weld grinding, and anti-rust primer coat prior to topcoat."
+const SVC_META = {
+  painting: {
+    name: "Painting & Putty",
+    materials: "Wall putty, primer, interior/exterior emulsion, sandpaper & masking tape.",
+    check: "Check moisture before putty, confirm coats on the work order, and verify ceiling deductions."
+  },
+  waterproofing: {
+    name: "Waterproofing",
+    materials: "Polymer-modified cementitious coat, crack sealant, fiber mesh & bonding slurry.",
+    check: "Seal pipe collars first and run a 24–48 hr pond test before laying tiles."
+  },
+  electrical: {
+    name: "Electrical & Wiring",
+    materials: "FRLS copper wires, concealed conduits, MCB/RCCB DB box & modular switches.",
+    check: "Record wire gauge specs, confirm earthing/RCCB protection, and photo conduits before plaster."
+  },
+  lighting: {
+    name: "Decorative / Display Lights",
+    materials: "LED drivers, aluminum profile channels, track lights & warm/neutral fixtures.",
+    check: "Keep LED drivers reachable for servicing and confirm fixture mounting heights."
+  },
+  ceiling: {
+    name: "False Ceiling",
+    materials: "Gypsum boards or POP, GI/metal framing channels, joint tape & fasteners.",
+    check: "Verify frame spacing, expansion joints, and cutout charges before board fixing."
+  },
+  tiling: {
+    name: "Tiling & Flooring",
+    materials: "Vitrified/ceramic tiles, tile adhesive or mortar, spacers & epoxy/cement grout.",
+    check: "Match lot/shade codes across boxes and tap finished tiles to catch hollow spots."
+  },
+  plumbing: {
+    name: "Plumbing & Sanitary",
+    materials: "CPVC/UPVC pipes, brass fittings, angle valves, traps, WC & basinware.",
+    check: "Pressure-test concealed lines and keep warranty cards for valves and mixers."
+  },
+  doors: {
+    name: "Doors & Hardware",
+    materials: "Flush/ply/teak shutters, door frames, SS hinges, mortise locks & stoppers.",
+    check: "Verify core ply/seasoning, SS hardware grade, and floor-clearance allowance."
+  },
+  furniture: {
+    name: "Wood / Modular Units",
+    materials: "MR/BWP ply or HDHMR boards, laminates/veneers, edge banding & soft-close channels.",
+    check: "Approve drawings, edge-tape thickness, and channel brand before cutting."
+  },
+  grills: {
+    name: "MS Grills & Railings",
+    materials: "Mild steel sections/bars, welding rods, anti-rust red-oxide primer & enamel.",
+    check: "Confirm steel gauge/weight and inspect weld grinding + primer coat."
+  }
 };
 
 const APP = {
@@ -637,162 +605,150 @@ const APP = {
 
 const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
 
-// Interactive floating cost-node background
-(function initFx() {
-  const c = document.getElementById("fxCanvas");
+(function initCanvas() {
+  const c = document.getElementById("canvasBg");
   const ctx = c.getContext("2d");
-  let w, h, mx = -999, my = -999;
-  const tokens = ["₹", "BOQ", "sq.ft", "GST", "MCB", "PLY", "RFT"];
-  const pts = Array.from({ length: 22 }, () => ({
-    x: Math.random() * 1400, y: Math.random() * 900,
-    vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-    t: tokens[Math.floor(Math.random() * tokens.length)]
+  let w = 0, h = 0, mx = -999, my = -999;
+  const chips = ["₹", "BOQ", "sq.ft", "GST", "MCB", "PLY"];
+  const items = Array.from({ length: 18 }, (_, i) => ({
+    x: (i * 197) % 1200 + 40,
+    y: (i * 131) % 800 + 40,
+    vx: ((i % 2 === 0 ? 1 : -1) * 0.22),
+    vy: ((i % 3 === 0 ? 1 : -1) * 0.18),
+    t: chips[i % chips.length]
   }));
   const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
   resize();
   addEventListener("resize", resize);
   addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
-  function tick() {
+  function frame() {
     ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(29, 92, 87, 0.045)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 52) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 52) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
     ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
-    pts.forEach(p => {
+    items.forEach(p => {
       p.x += p.vx; p.y += p.vy;
       if (p.x < 0 || p.x > w) p.vx *= -1;
       if (p.y < 0 || p.y > h) p.vy *= -1;
-      const d = Math.hypot(mx - p.x, my - p.y);
-      ctx.fillStyle = d < 160 ? "rgba(13,148,136,0.34)" : "rgba(15,23,42,0.10)";
+      const near = Math.hypot(mx - p.x, my - p.y) < 150;
+      ctx.fillStyle = near ? "rgba(74, 63, 107, 0.34)" : "rgba(29, 92, 87, 0.12)";
       ctx.fillText(p.t, p.x, p.y);
-      if (d < 130) {
-        ctx.strokeStyle = "rgba(79,70,229,0.16)";
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke();
-      }
     });
-    requestAnimationFrame(tick);
+    requestAnimationFrame(frame);
   }
-  tick();
+  frame();
 })();
 
 function toggleGuide(btn) {
-  const item = btn.closest(".guide-item");
-  item.classList.toggle("open");
-  btn.lastElementChild.textContent = item.classList.contains("open") ? "−" : "+";
+  const row = btn.closest(".guide-row");
+  row.classList.toggle("open");
+  btn.lastElementChild.textContent = row.classList.contains("open") ? "−" : "+";
 }
 
 function populateCities() {
   const sel = document.getElementById("citySel");
-  sel.innerHTML = CITIES[APP.tier].map(([city, st, m]) => `<option value="${m}">${city} (${st})</option>`).join("");
+  sel.innerHTML = CITIES[APP.tier].map(([c, s, m]) => `<option value="${m}">${c} (${s})</option>`).join("");
 }
 
 function selectedSvc() {
   return [...document.querySelectorAll("#svcGrid input:checked")].map(i => i.value);
 }
 
-function renderDynCards() {
+function renderDynGrid() {
   const active = selectedSvc();
   const area = Math.max(120, +document.getElementById("areaInp").value || 1000);
-  const paintOn = active.includes("painting");
   const cards = [];
 
-  if (paintOn) {
-    const p = APP.params.painting;
-    cards.push(`<div class="d-card paint-active"><div class="d-title">Painting &amp; Putty <span class="badge">~${Math.round(area*p.mult)} sq ft</span></div>
-      <label>Brand / Finish</label><select data-s="painting" data-k="brand">
-        <option value="economy" ${p.brand==="economy"?"selected":""}>Economy / Distemper</option>
-        <option value="asian_std" ${p.brand==="asian_std"?"selected":""}>Standard Emulsion (Asian / Berger)</option>
-        <option value="royale" ${p.brand==="royale"?"selected":""}>Luxury Washable (Royale / Velvet)</option>
-      </select>
-      <label style="margin-top:8px">Sourcing</label><select data-s="painting" data-k="mode">
-        <option value="vendor" ${p.mode==="vendor"?"selected":""}>Vendor Supplies &amp; Applies</option>
-        <option value="self" ${p.mode==="self"?"selected":""}>Self-Buy Material + Labour</option>
-      </select></div>`);
-  }
-  if (active.includes("waterproofing")) {
-    const p = APP.params.waterproofing;
-    cards.push(`<div class="d-card"><div class="d-title">Waterproofing <span class="badge">Condition</span></div>
-      <label>Surface Status</label><select data-s="waterproofing" data-k="cond">
-        <option value="fresh" ${p.cond==="fresh"?"selected":""}>Fresh / Dry</option>
-        <option value="cracks" ${p.cond==="cracks"?"selected":""}>Cracks / Putty Peeling</option>
-        <option value="seepage" ${p.cond==="seepage"?"selected":""}>Active Seepage / Damp</option>
-      </select>
-      <label style="margin-top:8px">Wet Zones</label><input type="number" min="1" max="12" value="${p.baths}" data-s="waterproofing" data-k="baths" /></div>`);
-  }
-  if (active.includes("electrical")) {
-    const p = APP.params.electrical;
-    cards.push(`<div class="d-card"><div class="d-title">Electrical &amp; Wiring <span class="badge">Points</span></div>
-      <label>Points Count</label><input type="number" min="6" max="250" value="${p.points}" data-s="electrical" data-k="points" />
-      <label style="margin-top:8px">Wire / Switch Tier</label><select data-s="electrical" data-k="brand">
-        <option value="anchor" ${p.brand==="anchor"?"selected":""}>Anchor / Value</option>
-        <option value="polycab" ${p.brand==="polycab"?"selected":""}>Polycab / Finolex</option>
-        <option value="havells" ${p.brand==="havells"?"selected":""}>Havells / Legrand</option>
-      </select></div>`);
-  }
-  if (active.includes("lighting")) {
-    const p = APP.params.lighting;
-    cards.push(`<div class="d-card"><div class="d-title">Decorative / Display Lights <span class="badge">Fixtures</span></div>
-      <label>Fixtures</label><input type="number" min="1" max="150" value="${p.fixtures}" data-s="lighting" data-k="fixtures" />
-      <label style="margin-top:8px">Cove / Track Run (ft)</label><input type="number" min="0" max="500" value="${p.cove}" data-s="lighting" data-k="cove" /></div>`);
-  }
-  if (active.includes("ceiling")) {
-    const p = APP.params.ceiling;
-    cards.push(`<div class="d-card"><div class="d-title">False Ceiling <span class="badge">Area</span></div>
-      <label>Area (sq ft)</label><input type="number" min="40" max="5000" value="${p.sqft}" data-s="ceiling" data-k="sqft" />
-      <label style="margin-top:8px">System</label><select data-s="ceiling" data-k="sys">
-        <option value="pop" ${p.sys==="pop"?"selected":""}>POP</option>
-        <option value="gypsum" ${p.sys==="gypsum"?"selected":""}>Gypsum</option>
-      </select></div>`);
-  }
-  if (active.includes("tiling")) {
-    const p = APP.params.tiling;
-    cards.push(`<div class="d-card"><div class="d-title">Tiling &amp; Flooring <span class="badge">Finish</span></div>
-      <label>Tile Class</label><select data-s="tiling" data-k="cls">
-        <option value="ceramic" ${p.cls==="ceramic"?"selected":""}>Ceramic</option>
-        <option value="vitrified" ${p.cls==="vitrified"?"selected":""}>Vitrified (Kajaria / Somany)</option>
-        <option value="gvt" ${p.cls==="gvt"?"selected":""}>Large GVT / Slab</option>
-      </select>
-      <label style="margin-top:8px">Wastage (%)</label><input type="number" min="5" max="25" value="${p.waste}" data-s="tiling" data-k="waste" /></div>`);
-  }
-  if (active.includes("plumbing")) {
-    const p = APP.params.plumbing;
-    cards.push(`<div class="d-card"><div class="d-title">Plumbing &amp; Sanitary <span class="badge">Zones</span></div>
-      <label>Bathrooms / Sinks</label><input type="number" min="1" max="12" value="${p.baths}" data-s="plumbing" data-k="baths" />
-      <label style="margin-top:8px">Brand</label><select data-s="plumbing" data-k="brand">
-        <option value="hindware" ${p.brand==="hindware"?"selected":""}>Hindware / Parryware</option>
-        <option value="jaquar" ${p.brand==="jaquar"?"selected":""}>Jaquar</option>
-        <option value="grohe" ${p.brand==="grohe"?"selected":""}>Grohe / Kohler</option>
-      </select></div>`);
-  }
-  if (active.includes("doors")) {
-    const p = APP.params.doors;
-    cards.push(`<div class="d-card"><div class="d-title">Doors &amp; Hardware <span class="badge">Units</span></div>
-      <label>Count</label><input type="number" min="1" max="30" value="${p.count}" data-s="doors" data-k="count" />
-      <label style="margin-top:8px">Wood Practice</label><select data-s="doors" data-k="wood">
-        <option value="flush" ${p.wood==="flush"?"selected":""}>Flush + Laminate</option>
-        <option value="mr_ply" ${p.wood==="mr_ply"?"selected":""}>MR Ply + SS Hardware</option>
-        <option value="teak" ${p.wood==="teak"?"selected":""}>Teak / Veneer</option>
-      </select></div>`);
-  }
-  if (active.includes("furniture")) {
-    const p = APP.params.furniture;
-    cards.push(`<div class="d-card"><div class="d-title">Wood / Modular Units <span class="badge">rft</span></div>
-      <label>Running Feet</label><input type="number" min="8" max="500" value="${p.rft}" data-s="furniture" data-k="rft" />
-      <label style="margin-top:8px">Board Practice</label><select data-s="furniture" data-k="wood">
-        <option value="ply" ${p.wood==="ply"?"selected":""}>Commercial Ply</option>
-        <option value="hdhmr" ${p.wood==="hdhmr"?"selected":""}>HDHMR + Laminate</option>
-        <option value="bwp" ${p.wood==="bwp"?"selected":""}>BWP + Veneer</option>
-      </select></div>`);
-  }
-  if (active.includes("grills")) {
-    const p = APP.params.grills;
-    cards.push(`<div class="d-card"><div class="d-title">MS Grills &amp; Railings <span class="badge">sq ft</span></div>
-      <label>Area (sq ft)</label><input type="number" min="10" max="1500" value="${p.sqft}" data-s="grills" data-k="sqft" />
-      <label style="margin-top:8px">Gauge</label><select data-s="grills" data-k="gauge">
-        <option value="light" ${p.gauge==="light"?"selected":""}>Standard</option>
-        <option value="heavy" ${p.gauge==="heavy"?"selected":""}>Heavy + Primer</option>
-      </select></div>`);
+  for (const s of active) {
+    const p = APP.params[s];
+    const meta = SVC_META[s];
+    let controls = "";
+    if (s === "painting") {
+      controls = `
+        <div class="d-group"><label>Brand &amp; Finish</label><select data-s="painting" data-k="brand">
+          <option value="economy" ${p.brand==="economy"?"selected":""}>Economy / Distemper</option>
+          <option value="asian_std" ${p.brand==="asian_std"?"selected":""}>Standard Emulsion (Asian / Berger)</option>
+          <option value="royale" ${p.brand==="royale"?"selected":""}>Luxury Washable (Royale / Velvet)</option>
+        </select></div>
+        <div class="d-group"><label>Sourcing</label><select data-s="painting" data-k="mode">
+          <option value="vendor" ${p.mode==="vendor"?"selected":""}>Vendor Supplies &amp; Applies</option>
+          <option value="self" ${p.mode==="self"?"selected":""}>Self-Buy Material + Labour</option>
+        </select></div>`;
+    } else if (s === "waterproofing") {
+      controls = `
+        <div class="d-group"><label>Surface Status</label><select data-s="waterproofing" data-k="cond">
+          <option value="fresh" ${p.cond==="fresh"?"selected":""}>Fresh / Dry</option>
+          <option value="cracks" ${p.cond==="cracks"?"selected":""}>Cracks / Putty Peeling</option>
+          <option value="seepage" ${p.cond==="seepage"?"selected":""}>Active Seepage / Damp</option>
+        </select></div>
+        <div class="d-group"><label>Wet Zones</label><input type="number" min="1" max="12" value="${p.baths}" data-s="waterproofing" data-k="baths" /></div>`;
+    } else if (s === "electrical") {
+      controls = `
+        <div class="d-group"><label>Points Count</label><input type="number" min="6" max="250" value="${p.points}" data-s="electrical" data-k="points" /></div>
+        <div class="d-group"><label>Wire &amp; Switch Tier</label><select data-s="electrical" data-k="brand">
+          <option value="anchor" ${p.brand==="anchor"?"selected":""}>Anchor / Value</option>
+          <option value="polycab" ${p.brand==="polycab"?"selected":""}>Polycab / Finolex</option>
+          <option value="havells" ${p.brand==="havells"?"selected":""}>Havells / Legrand</option>
+        </select></div>`;
+    } else if (s === "lighting") {
+      controls = `
+        <div class="d-group"><label>Fixtures</label><input type="number" min="1" max="150" value="${p.fixtures}" data-s="lighting" data-k="fixtures" /></div>
+        <div class="d-group"><label>Cove / Track Run (ft)</label><input type="number" min="0" max="500" value="${p.cove}" data-s="lighting" data-k="cove" /></div>`;
+    } else if (s === "ceiling") {
+      controls = `
+        <div class="d-group"><label>Ceiling Area (sq ft)</label><input type="number" min="40" max="5000" value="${p.sqft}" data-s="ceiling" data-k="sqft" /></div>
+        <div class="d-group"><label>System</label><select data-s="ceiling" data-k="sys">
+          <option value="pop" ${p.sys==="pop"?"selected":""}>POP</option>
+          <option value="gypsum" ${p.sys==="gypsum"?"selected":""}>Gypsum</option>
+        </select></div>`;
+    } else if (s === "tiling") {
+      controls = `
+        <div class="d-group"><label>Tile Class</label><select data-s="tiling" data-k="cls">
+          <option value="ceramic" ${p.cls==="ceramic"?"selected":""}>Ceramic</option>
+          <option value="vitrified" ${p.cls==="vitrified"?"selected":""}>Vitrified (Kajaria / Somany)</option>
+          <option value="gvt" ${p.cls==="gvt"?"selected":""}>Large GVT / Slab</option>
+        </select></div>
+        <div class="d-group"><label>Wastage (%)</label><input type="number" min="5" max="25" value="${p.waste}" data-s="tiling" data-k="waste" /></div>`;
+    } else if (s === "plumbing") {
+      controls = `
+        <div class="d-group"><label>Bathrooms / Zones</label><input type="number" min="1" max="12" value="${p.baths}" data-s="plumbing" data-k="baths" /></div>
+        <div class="d-group"><label>Brand</label><select data-s="plumbing" data-k="brand">
+          <option value="hindware" ${p.brand==="hindware"?"selected":""}>Hindware / Parryware</option>
+          <option value="jaquar" ${p.brand==="jaquar"?"selected":""}>Jaquar</option>
+          <option value="grohe" ${p.brand==="grohe"?"selected":""}>Grohe / Kohler</option>
+        </select></div>`;
+    } else if (s === "doors") {
+      controls = `
+        <div class="d-group"><label>Units</label><input type="number" min="1" max="30" value="${p.count}" data-s="doors" data-k="count" /></div>
+        <div class="d-group"><label>Wood Practice</label><select data-s="doors" data-k="wood">
+          <option value="flush" ${p.wood==="flush"?"selected":""}>Flush + Laminate</option>
+          <option value="mr_ply" ${p.wood==="mr_ply"?"selected":""}>MR Ply + SS Hardware</option>
+          <option value="teak" ${p.wood==="teak"?"selected":""}>Teak / Veneer</option>
+        </select></div>`;
+    } else if (s === "furniture") {
+      controls = `
+        <div class="d-group"><label>Running Feet</label><input type="number" min="8" max="500" value="${p.rft}" data-s="furniture" data-k="rft" /></div>
+        <div class="d-group"><label>Board Practice</label><select data-s="furniture" data-k="wood">
+          <option value="ply" ${p.wood==="ply"?"selected":""}>Commercial Ply</option>
+          <option value="hdhmr" ${p.wood==="hdhmr"?"selected":""}>HDHMR + Laminate</option>
+          <option value="bwp" ${p.wood==="bwp"?"selected":""}>BWP + Veneer</option>
+        </select></div>`;
+    } else if (s === "grills") {
+      controls = `
+        <div class="d-group"><label>Area (sq ft)</label><input type="number" min="10" max="1500" value="${p.sqft}" data-s="grills" data-k="sqft" /></div>
+        <div class="d-group"><label>Gauge</label><select data-s="grills" data-k="gauge">
+          <option value="light" ${p.gauge==="light"?"selected":""}>Standard</option>
+          <option value="heavy" ${p.gauge==="heavy"?"selected":""}>Heavy + Primer</option>
+        </select></div>`;
+    }
+    const badge = s === "painting" ? `~${Math.round(area * p.mult)} sq ft` : (p.mode === "self" ? "Self-Buy" : "Vendor Supply");
+    cards.push(`<div class="d-card ${s === "painting" ? "paint-hl" : ""}"><div class="d-head"><span>${meta.name}</span><span class="pill">${badge}</span></div>${controls}<div class="d-materials"><strong>Materials:</strong> ${meta.materials}</div></div>`);
   }
 
-  const wrap = document.getElementById("dynCards");
-  wrap.innerHTML = cards.join("") || `<div class="sub-note">Select at least one activity above.</div>`;
+  const wrap = document.getElementById("dynGrid");
+  wrap.innerHTML = cards.join("") || `<div class="card-sub">Select at least one activity above.</div>`;
   wrap.querySelectorAll("[data-s]").forEach(el => {
     const sync = () => {
       APP.params[el.dataset.s][el.dataset.k] = el.type === "number" ? Math.max(0, +el.value || 0) : el.value;
@@ -860,8 +816,8 @@ function recalc() {
   }
 
   const base = rows.reduce((a, r) => a + r[3], 0);
-  const bufPct = +document.getElementById("bufferRange").value;
-  document.getElementById("bufPctTxt").textContent = bufPct + "%";
+  const bufPct = +document.getElementById("bufRange").value;
+  document.getElementById("bufTxt").textContent = bufPct + "%";
   const bufAmt = base * (bufPct / 100);
   const total = base + bufAmt;
   APP.lastTotal = total;
@@ -871,8 +827,7 @@ function recalc() {
   document.getElementById("kpiTotal").textContent = fmt(total);
   document.getElementById("kpiBuf").textContent = `${bufPct}% buffer (${fmt(bufAmt)})`;
 
-  const rawQuote = (document.getElementById("quoteInput").value || "").replace(/[^0-9.]/g, "");
-  const qVal = parseFloat(rawQuote);
+  const qVal = parseFloat((document.getElementById("quoteInp").value || "").replace(/[^0-9.]/g, ""));
   const vEl = document.getElementById("kpiVerdict");
   const dEl = document.getElementById("kpiDetail");
   if (!qVal || qVal <= 0) {
@@ -884,7 +839,7 @@ function recalc() {
     const pct = Math.round((diff / (total || 1)) * 100);
     if (diff > total * 0.14) {
       vEl.textContent = "High vs. Estimate";
-      vEl.style.color = "var(--rose)";
+      vEl.style.color = "var(--bad)";
       dEl.textContent = `+${fmt(diff)} (+${pct}%) above buffered band`;
     } else if (diff < -total * 0.22) {
       vEl.textContent = "Check Exclusions";
@@ -892,45 +847,32 @@ function recalc() {
       dEl.textContent = `${fmt(diff)} (${pct}%) below buffered band`;
     } else {
       vEl.textContent = "Within Fair Band";
-      vEl.style.color = "var(--emerald)";
+      vEl.style.color = "var(--ok)";
       dEl.textContent = `${diff >= 0 ? "+" : ""}${fmt(diff)} (${pct}%) variance`;
     }
   }
 
-  const labelMap = {
-    painting: "Painting & Putty", waterproofing: "Waterproofing", electrical: "Electrical & Wiring",
-    lighting: "Decorative / Display Lights", ceiling: "False Ceiling", tiling: "Tiling & Flooring",
-    plumbing: "Plumbing & Sanitary", doors: "Doors & Hardware", furniture: "Wood / Modular Units", grills: "MS Grills & Railings"
-  };
-
-  document.getElementById("breakdownBody").innerHTML = rows.length
-    ? rows.map(([k, b, m, a]) => `<tr><td><strong>${labelMap[k]}</strong></td><td>${b}</td><td>${m === "self" ? "Self-Buy" : "Vendor Supply"}</td><td><strong>${fmt(a)}</strong></td></tr>`).join("")
+  document.getElementById("bodyRows").innerHTML = rows.length
+    ? rows.map(([k, b, m, a]) => `<tr><td><strong>${SVC_META[k].name}</strong></td><td>${b}</td><td>${m === "self" ? "Self-Buy" : "Vendor Supply"}</td><td><strong>${fmt(a)}</strong></td></tr>`).join("")
     : `<tr><td colspan="4">No activities selected.</td></tr>`;
 
-  const chkItems = [
-    "Lock 2–3 itemized quotes on identical brand/grade specs with milestone-linked retention.",
-    ...active.map(k => CHECKLIST_BY_SVC[k])
-  ];
-  document.getElementById("dynamicChecklist").innerHTML = chkItems.map((t, i) => `<li><input type="checkbox" id="c_${i}" /><label for="c_${i}" style="font-weight:500;cursor:pointer">${t}</label></li>`).join("");
+  const checks = active.map(k => `<strong>${SVC_META[k].name}:</strong> ${SVC_META[k].check}`);
+  document.getElementById("chkList").innerHTML = checks.length
+    ? checks.map((t, i) => `<li><input type="checkbox" id="chk_${i}" /><label for="chk_${i}" style="font-weight:500;cursor:pointer">${t}</label></li>`).join("")
+    : `<li>Select at least one activity to see relevant checks.</li>`;
 
-  return { rows, labelMap, base, total };
+  return { rows, base, total };
 }
 
-function applyQuoteFactor(f) {
-  document.getElementById("quoteInput").value = Math.round((APP.lastTotal || 500000) * f);
-  recalc();
-}
-function clearQuoteInput() {
-  document.getElementById("quoteInput").value = "";
-  recalc();
-}
+function setQuote(f) { document.getElementById("quoteInp").value = Math.round((APP.lastTotal || 500000) * f); recalc(); }
+function clearQuote() { document.getElementById("quoteInp").value = ""; recalc(); }
 
 document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   APP.mode = b.dataset.mode;
   document.getElementById("areaLbl").textContent = APP.mode === "shop" ? "Shop Carpet Area (sq ft)" : "Carpet Area (sq ft)";
-  document.getElementById("modeNote").textContent = APP.mode === "shop" ? "Commercial / retail planning mode" : "Residential planning mode";
+  document.getElementById("modeTag").textContent = APP.mode === "shop" ? "Commercial / retail planning" : "Residential planning";
   recalc();
 }));
 
@@ -943,25 +885,25 @@ document.querySelectorAll(".tier-tab").forEach(b => b.addEventListener("click", 
 }));
 
 document.getElementById("citySel").addEventListener("change", recalc);
-document.getElementById("areaInp").addEventListener("input", () => { renderDynCards(); recalc(); });
-document.querySelectorAll("#svcGrid input").forEach(cb => cb.addEventListener("change", () => { renderDynCards(); recalc(); }));
-["ageInp", "timelineSel", "bufferRange", "quoteInput"].forEach(id => {
+document.getElementById("areaInp").addEventListener("input", () => { renderDynGrid(); recalc(); });
+document.querySelectorAll("#svcGrid input").forEach(cb => cb.addEventListener("change", () => { renderDynGrid(); recalc(); }));
+["ageInp", "timelineSel", "bufRange", "quoteInp"].forEach(id => {
   document.getElementById(id).addEventListener("input", recalc);
   document.getElementById(id).addEventListener("change", recalc);
 });
 
 document.getElementById("csvBtn").addEventListener("click", () => {
-  const { rows, labelMap, base, total } = recalc();
+  const { rows, base, total } = recalc();
   const city = document.getElementById("citySel").selectedOptions[0]?.text || "";
   const lines = [
     ["Mode", APP.mode], ["City", city],
-    ["Activity", "Basis", "Sourcing", "Estimate_INR"],
-    ...rows.map(([k, b, m, a]) => [labelMap[k], b, m, Math.round(a)]),
+    ["Activity", "Scope", "Sourcing", "Estimate_INR"],
+    ...rows.map(([k, b, m, a]) => [SVC_META[k].name, b, m, Math.round(a)]),
     ["BASE_TOTAL", "", "", Math.round(base)],
     ["TOTAL_WITH_BUFFER", "", "", Math.round(total)]
   ];
   const blob = new Blob([lines.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")], { type: "text/csv" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "renovation-sanity-check.csv"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "renovation-estimate.csv"; a.click();
 });
 
 document.getElementById("copyBtn").addEventListener("click", async () => {
@@ -974,7 +916,7 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
 });
 
 populateCities();
-renderDynCards();
+renderDynGrid();
 recalc();
 </script>
 </body>
