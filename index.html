@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f6f3ec;
+      --paper: #edf6f1;
       --surface: #ffffff;
-      --surface-warm: #fbf9f5;
+      --surface-warm: #fbfdfb;
       --ink: #1b2430;
       --muted: #586575;
-      --line: #dcd6ca;
+      --line: #d2dfd8;
       --accent: #1d5c57;
       --accent-soft: #e6f2f0;
       --plum: #4a3f6b;
@@ -28,7 +28,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--paper);
+      background: #edf6f1;
       color: var(--ink);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
@@ -605,40 +605,87 @@ const APP = {
 
 const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
 
+const FX_NODES = {
+  items: [],
+  mouse: { x: -9999, y: -9999 },
+  sync(selectedKeys) {
+    const labels = selectedKeys.length
+      ? selectedKeys.map(k => SVC_META[k].name)
+      : ["Select Activity"];
+    const pool = [...labels, ...labels];
+    this.items = pool.map((label, i) => {
+      const prev = this.items[i];
+      const angle = (i * 1.15) % (Math.PI * 2);
+      return {
+        label,
+        x: prev ? prev.x : ((i * 211 + 80) % Math.max(360, innerWidth - 160)),
+        y: prev ? prev.y : ((i * 149 + 90) % Math.max(280, innerHeight - 120)),
+        vx: prev ? prev.vx : Math.cos(angle) * 0.35,
+        vy: prev ? prev.vy : Math.sin(angle) * 0.30,
+        phase: prev ? prev.phase : i * 0.8
+      };
+    });
+  }
+};
+
 (function initCanvas() {
   const c = document.getElementById("canvasBg");
   const ctx = c.getContext("2d");
-  let w = 0, h = 0, mx = -999, my = -999;
-  const chips = ["₹", "BOQ", "sq.ft", "GST", "MCB", "PLY"];
-  const items = Array.from({ length: 18 }, (_, i) => ({
-    x: (i * 197) % 1200 + 40,
-    y: (i * 131) % 800 + 40,
-    vx: ((i % 2 === 0 ? 1 : -1) * 0.22),
-    vy: ((i % 3 === 0 ? 1 : -1) * 0.18),
-    t: chips[i % chips.length]
-  }));
+  let w = 0, h = 0;
   const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
   resize();
   addEventListener("resize", resize);
-  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+  addEventListener("mousemove", e => { FX_NODES.mouse.x = e.clientX; FX_NODES.mouse.y = e.clientY; });
+  addEventListener("mouseleave", () => { FX_NODES.mouse.x = -9999; FX_NODES.mouse.y = -9999; });
+
   function frame() {
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(29, 92, 87, 0.045)";
+
+    ctx.strokeStyle = "rgba(29, 92, 87, 0.065)";
     ctx.lineWidth = 1;
-    for (let x = 0; x < w; x += 52) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 0; y < h; y += 52) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
-    items.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      const near = Math.hypot(mx - p.x, my - p.y) < 150;
-      ctx.fillStyle = near ? "rgba(74, 63, 107, 0.34)" : "rgba(29, 92, 87, 0.12)";
-      ctx.fillText(p.t, p.x, p.y);
+    const step = 56;
+    for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    const { x: mx, y: my } = FX_NODES.mouse;
+    const reach = 220;
+    ctx.font = "700 12.5px 'Plus Jakarta Sans', sans-serif";
+
+    FX_NODES.items.forEach(p => {
+      p.phase += 0.015;
+      p.x += p.vx;
+      p.y += p.vy + Math.sin(p.phase) * 0.14;
+
+      const textW = ctx.measureText(p.label).width;
+      if (p.x < 24) { p.x = 24; p.vx = Math.abs(p.vx); }
+      if (p.x > w - textW - 24) { p.x = w - textW - 24; p.vx = -Math.abs(p.vx); }
+      if (p.y < 28) { p.y = 28; p.vy = Math.abs(p.vy); }
+      if (p.y > h - 24) { p.y = h - 24; p.vy = -Math.abs(p.vy); }
+
+      const anchorX = p.x + textW * 0.5;
+      const anchorY = p.y - 4;
+      const dist = Math.hypot(mx - anchorX, my - anchorY);
+
+      if (dist < reach) {
+        const strength = 1 - dist / reach;
+        ctx.strokeStyle = `rgba(29, 92, 87, ${(strength * 0.55).toFixed(2)})`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(anchorX, anchorY);
+        ctx.lineTo(mx, my);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(29, 92, 87, ${(0.28 + strength * 0.52).toFixed(2)})`;
+      } else {
+        ctx.fillStyle = "rgba(29, 92, 87, 0.22)";
+      }
+
+      ctx.fillText(p.label, p.x, p.y);
     });
+
     requestAnimationFrame(frame);
   }
-  frame();
+  requestAnimationFrame(frame);
 })();
 
 function toggleGuide(btn) {
@@ -769,6 +816,8 @@ function recalc() {
   const modeM = APP.mode === "shop" ? 1.14 : 1.0;
 
   const active = selectedSvc();
+  FX_NODES.sync(active);
+
   const rows = [];
   for (const s of active) {
     const p = APP.params[s];
